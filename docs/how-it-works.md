@@ -11,6 +11,9 @@ seo_title: "How book-to-skill Works - Book to Agent Skill, Step by Step"
 One file · a folder · a glob · a list of paths
      │
      ▼
+Step 1.1 — "Do you have a copy of each copyrighted file?"  (no → stop)
+     │
+     ▼
 Step 1.5 — "Technical or text-heavy book?"
      │
      ├── technical → Docling  (tables + code blocks as markdown, ~1.5s/page)

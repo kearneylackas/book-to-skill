@@ -26,6 +26,7 @@ document into clean text + metadata; the agent turns that into a structured skil
                                    │
                                    ▼
             ┌─────────────────────────── GENERATOR (agent, follows SKILL.md) ┐
+            │  Step 1.1  confirm possession of copyrighted sources (or stop)  │
             │  Step 1.5  ask content type → BOOK_TYPE (technical | text)      │
             │  Step 2/2.5 extract · cost estimate · confirm                   │
             │  Step 2.6  REPL-style probing for large books (grep/sed, no     │

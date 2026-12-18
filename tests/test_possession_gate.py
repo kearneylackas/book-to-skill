@@ -1,4 +1,4 @@
-"""Possession-confirmation gate contract in the converter spec (Step 0.5)."""
+"""Possession-confirmation gate contract in the converter spec (Step 1.1)."""
 
 from pathlib import Path
 
@@ -16,12 +16,24 @@ def skill():
 
 
 def _gate(skill):
-    return skill[skill.index("## Step 0.5"):skill.index("## Step 1 ")]
+    return skill[skill.index("## Step 1.1"):skill.index("## Step 1.5")]
 
 
-def test_gate_exists_before_extraction(skill):
-    assert "## Step 0.5 — Possession confirmation (mandatory)" in skill
-    assert skill.index("## Step 0.5") < skill.index("## Step 1 ") < skill.index("## Step 2 ")
+def test_gate_sits_after_validation_and_before_extraction(skill):
+    assert "## Step 1.1 — Possession confirmation (mandatory)" in skill
+    assert (
+        skill.index("## Step 1 ")
+        < skill.index("## Step 1.1")
+        < skill.index("## Step 1.5")
+        < skill.index("## Step 2 ")
+    )
+    assert "## Step 0.5" not in skill
+
+
+def test_gate_names_the_expanded_files(skill):
+    gate = _gate(skill)
+    assert "list the supported files Step 1 found" in gate
+    assert "<expanded file list>" in gate
 
 
 def test_gate_asks_for_physical_or_digital_copy_in_possession(skill):
@@ -38,6 +50,11 @@ def test_gate_stops_without_confirmation(skill):
     assert "No flag, environment variable" in gate
 
 
+def test_resume_fingerprint_waits_for_gate(skill):
+    step0 = skill[skill.index("## Step 0"):skill.index("## Step 1 ")]
+    assert "Run this fingerprint check only after Step 1.1 is answered" in step0
+
+
 def test_fold_in_mode_runs_the_gate(skill):
     mode4 = skill[skill.index("### 4. Update / Fold-in"):skill.index("## Skill Locations")]
-    assert "Step 0.5 (possession confirmation)" in mode4
+    assert "Step 1 (validate inputs), Step 1.1 (possession confirmation)" in mode4

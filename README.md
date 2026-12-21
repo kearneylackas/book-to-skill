@@ -242,7 +242,7 @@ book-to-skill ships **no book content** — not a single page. It's a converter 
 - **Processing is local.** Extraction and analysis run on your machine. Your files are never uploaded by this tool. (If your agent's model runs in the cloud, the text you feed it follows that provider's normal data terms — same as any prompt.)
 - **You use your own copy.** Bring a book you bought, docs your company owns, or papers you have the right to read.
 - **The output is your notes.** A generated skill is a structured, synthesized derivative — framework names, definitions, takeaways — not a reproduction of the text. The skill explicitly never copies raw passages (see Quality Rule #7). Treat it like handwritten study notes: yours, for personal use.
-- **Don't redistribute.** Publishing or sharing a generated skill of a copyrighted work can infringe the rights holder. Keep skills of third-party books private. Internal docs, your own writing, and openly-licensed material are fine to share within the bounds of their license.
+- **Don't redistribute.** Publishing or sharing a generated skill of a copyrighted work can infringe the rights holder. Keep skills of third-party books private. A skill of a copyrighted book asks, the first time it is used in each session, whether the user has their own copy, and stops without one; book-to-skill asks again before publishing it to GitHub. Internal docs, your own writing, and openly-licensed material are fine to share within the bounds of their license.
 
 When in doubt, follow the license or terms of the source document. This project is a tool; how you use it is on you.
 

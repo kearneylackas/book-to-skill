@@ -590,6 +590,11 @@ description: "Knowledge base from \"<Full Title>\" by <Author(s)>. Use when appl
 # <Full Title>
 **Author**: <Author(s)> | **Pages**: ~<N> | **Chapters**: <N> | **Generated**: <YYYY-MM-DD>
 
+<omit the Copy Required section only if this run's possession answer was option 2 (not copyrighted); keep it in every other case, Mode 3 included>
+## Copy Required
+
+This skill is derived from *<Full Title>*, a copyrighted work. The first time this skill is used in a session, before answering, ask: "Do you have a copy of *<Full Title>*, physical or digital, in your possession right now? (yes / no)". Continue only after a yes; otherwise reply that this skill requires your own copy of the book and stop.
+
 ## How to Use This Skill
 
 - **Without arguments** — load core frameworks for reference
@@ -803,9 +808,15 @@ If the user declines, stop here. Requirements: the `gh` CLI, authenticated (chec
 
 **Copyright gate — always apply before creating the repo:** chapter files are synthesized summaries, not raw text, but they still derive from the source material. Per the README's Copyright & fair use policy, skills generated from **third-party copyrighted books must stay private**; offer public only when the source is the user's own writing, openly licensed content, or material the user explicitly confirms they are authorized to redistribute publicly — and state which case applies. Having access to internal company material is not permission to disclose it: skills from internal docs stay **private** unless the user states they hold publication rights.
 
+**Possession re-check — if the skill's `SKILL.md` has a `## Copy Required` section,** ask before creating the repo or pushing, even if the user answered the possession question earlier in this run:
+
+> "Everyone who installs this skill needs their own copy of *<Title>*. Do you have a copy in your possession right now, and will you give access only to people who also have one? (yes / no)"
+
+Anything but yes → do not create or push the repo, and say why.
+
 If accepted:
 
-1. Add a repo `README.md` inside `$SKILLS_HOME/<skill_name>/` (never overwrite an existing file) — the skill title, a one-paragraph description ("Agent skill generated from *<Title>* by <Author> with [book-to-skill](https://github.com/virgiliojr94/book-to-skill)"), the install command from step 3 below, the file inventory, and a note that the content is synthesized summaries, not the book text.
+1. Add a repo `README.md` inside `$SKILLS_HOME/<skill_name>/` (never overwrite an existing file) — the skill title, a one-paragraph description ("Agent skill generated from *<Title>* by <Author> with [book-to-skill](https://github.com/virgiliojr94/book-to-skill)"), the install command from step 3 below, the file inventory, a note that the content is synthesized summaries, not the book text, and, if the skill has a `## Copy Required` section, that using it requires your own copy of the book.
 2. Initialize the skill folder as a git repository and create the remote (default repo name `<skill_name>`; let the user override — some prefer a `<skill_name>-skill` suffix). **Nested-repo guard:** first check whether the skill folder already sits inside a git repository (`git -C "$SKILLS_HOME/<skill_name>" rev-parse --show-toplevel` — always the case for project-local roots like `.claude/skills/`). If it does, do NOT `git init` in place: the outer repository would record the folder as an embedded repo (gitlink, mode 160000) without `.gitmodules`, and fresh clones of the outer project would silently omit the skill. Instead, copy the skill folder to a scratch directory, run the commands below from the copy, and tell the user the published repo — not the project-local folder — is the remote's working copy.
 
 ```bash
@@ -878,13 +889,14 @@ For each new or revised chapter:
 
 ### 5. Re-generate the Master SKILL.md
 Update the master skill file `$SKILLS_HOME/<skill_name>/SKILL.md`:
+- **Copy Required**: Keep the section if the skill has one; add it (Step 9 template) if this run's possession answer was option 1.
 - **Metadata**: Increment the chapter count, update the estimated page count, and add the new source names if appropriate. Update the `Generated` date to the current date.
 - **Core Frameworks**: Fold in the most high-impact mental models or principles from the new content (ensuring the overall file remains under 4,000 tokens).
 - **Chapter Index**: Append the new chapters to the index table, linking to the newly created files.
 - **Topic Index**: Merge the new topics alphabetically. If an existing topic is also covered in the new chapters, append the new chapter links to its line (e.g. `- **Topic** → ch05, ch13`).
 
 ### 6. Scan, Cleanup, and Report
-Once the files are successfully written and merged, run **Step 9.5**, then proceed to **Step 10** to perform cleanup and print a custom update report summarizing the newly added chapters, merged glossary terms, and updated indices. If the skill folder is a git repository with a remote (published via **Step 11**), offer to commit the update and push it.
+Once the files are successfully written and merged, run **Step 9.5**, then proceed to **Step 10** to perform cleanup and print a custom update report summarizing the newly added chapters, merged glossary terms, and updated indices. If the skill folder is a git repository with a remote (published via **Step 11**), offer to commit the update and push it, after Step 11's possession re-check.
 
 ---
 
